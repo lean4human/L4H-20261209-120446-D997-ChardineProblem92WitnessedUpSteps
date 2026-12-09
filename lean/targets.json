@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-120446-D997-ChardineProblem92WitnessedUpSteps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $u_0,\\ldots,u_N$ be a finite integer walk with unit steps. An earlier time $s<t$ witnesses step $t$ if\n$$\nu_t=u_s+1 \\quad\\text{and}\\quad \\sum_{i=s}^{t-1}(u_i-u_s)=-1.\n$$\nLet $W$ count the up-steps with at least one witness and let $D$ count all down-steps, with step indices $0\\le t<N$. Count a witnessed up-step once, regardless of how many witnesses it has.\n\nProve that there is a real constant $c<2$ such that $W\\le cD$ for every such walk.",
+          "title": "Chardine’s Problem 9.2 on improving the factor-two bound for witnessed up-steps",
+          "value": "The inequality concerns arbitrary sign words. A smaller uniform factor strengthens the bounds on the reach rate and on the quadratic growth of Recamán’s sequence obtained from Theorem 7.1."
+        },
+        "zh": {
+          "statement": "设 $u_0,\\ldots,u_N$ 是一条有限整数步道，每一步的步长均为 $1$。如果较早的时刻 $s<t$ 满足\n$$\nu_t=u_s+1 \\quad\\text{且}\\quad \\sum_{i=s}^{t-1}(u_i-u_s)=-1,\n$$\n就称 $s$ 是第 $t$ 步的见证。对步号 $0\\le t<N$，用 $W$ 计数至少有一个见证的上升步，用 $D$ 计数所有下降步。每个有见证的上升步只计一次，即使它有多个见证。\n\n证明存在一个实常数 $c<2$，使得对每条这样的步道都有 $W\\le cD$。",
+          "title": "Chardine 关于改进有见证上升步二倍上界的问题 9.2",
+          "value": "该不等式适用于任意符号词。根据定理 7.1，统一系数越小，该定理给出的可达速率上界和 Recamán 数列的二次增长上界也越小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clément Chardine"
+        ],
+        "locator": "arXiv:2612.03291v1, §9, Problem 9.2, printed and PDF p. 11.",
+        "path": "README.md",
+        "prior_credit": "Clément Chardine posed the strict improvement after proving W ≤ 2D in Proposition 7.2. TrureTuring contributors subsequently formalized 2W ≤ 3D, which gives the admissible constant c = 3/2.",
+        "revision": "651c40d0f3c823c079ec98967c0420d104a76637",
+        "sha256": "b9e7c47c0566e8e456307783d45e7b4286e03ae326c110f7d6fe7cff9d713da8"
+      },
+      "state": "preparing",
+      "target_digest": "0e5055c596d1eb4a96a3b3a22c755ec584a3f352618e9ccec14d5d6068f33db5"
+    }
+  }
 }
