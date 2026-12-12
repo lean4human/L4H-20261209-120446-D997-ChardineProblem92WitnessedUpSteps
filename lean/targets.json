@@ -24,6 +24,30 @@
           "value": "该不等式适用于任意符号词。根据定理 7.1，统一系数越小，该定理给出的可达速率上界和 Recamán 数列的二次增长上界也越小。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty walk gives zero for both counts. A witness precedes the rising step, and the step numbered just before N uses the height at time N. The initial step has no earlier witness.",
+        "correspondence": {
+          "conclusion": "There exists one real constant strictly below two such that for every walk and prefix length the witnessed-rise count is at most that constant times the down-step count.",
+          "correspondence": "The Lean target uses a prefix of a natural-indexed integer sequence. The half-open interval implements the witness sum, the filters count step indices, and the outer real existential provides a uniform factor.",
+          "definitions": "A witness starts at a strictly earlier time and one unit below the target height. The sum of heights relative to the source over the half-open window is minus one. The counts select qualifying rising indices and all descending indices.",
+          "hypotheses": "Each of the first N steps of the walk changes an integer height by plus one or minus one. The starting height is arbitrary and each choice of direction is permitted.",
+          "reviewer": "site-review-r905yzd-1hHgNnJfKFtAejOY5mWqeOKG4472yfhEIfs",
+          "scope": "The target is the full Problem Nine point Two from Chardine’s first arXiv version. Problem Nine point One separately asks for the factor of one. The Trureturing factor of three halves provides an admissible value for Problem Nine point Two.",
+          "source_statement": "Problem Nine point Two on page eleven asks for a factor strictly below two in the universal bound of Section Seven for witnessed up-steps in terms of down-steps."
+        },
+        "dependencies": "The frozen Lean target uses Mathlib integer and real arithmetic, half-open finite intervals, and cardinality of finite filters. The source definitions are those of Sections One, Three and Seven.",
+        "domains": "Time and length are natural numbers, heights and areas are integers, the two cardinalities are natural numbers, and the comparison with the uniform factor is over the reals.",
+        "evidence": {
+          "audit_sha256": "baaf17865574208f46143b5164ad5ee972b4694ffe8c9ad683f2d566367d5e12",
+          "owner_pull_request": 1,
+          "proposal_sha256": "55a29f72cf8722f3d338ef32c6b53771f8f2480dc06744943f76131476e8947c"
+        },
+        "nonvacuity": "All finite sign words are realized by integer walks. Chardine’s four-step word consisting of a descent followed by three rises has one witnessed rise and one descent, so any admissible constant is at least one.",
+        "preparer": "site-publication-651c40d0f3c823c079ec98967c0420d104a76637",
+        "reviewer": "site-review-r905yzd-1hHgNnJfKFtAejOY5mWqeOKG4472yfhEIfs",
+        "source_sha256": "b9e7c47c0566e8e456307783d45e7b4286e03ae326c110f7d6fe7cff9d713da8",
+        "target_digest": "0e5055c596d1eb4a96a3b3a22c755ec584a3f352618e9ccec14d5d6068f33db5"
+      },
       "source": {
         "authors": [
           "Clément Chardine"
@@ -34,7 +58,7 @@
         "revision": "651c40d0f3c823c079ec98967c0420d104a76637",
         "sha256": "b9e7c47c0566e8e456307783d45e7b4286e03ae326c110f7d6fe7cff9d713da8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0e5055c596d1eb4a96a3b3a22c755ec584a3f352618e9ccec14d5d6068f33db5"
     }
   }

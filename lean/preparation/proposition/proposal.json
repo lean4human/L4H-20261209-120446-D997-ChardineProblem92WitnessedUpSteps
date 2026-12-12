@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each increment is $+1$ or $-1$. The length $N$ is any nonnegative integer and the starting height $u_0$ is any integer. The steps may be chosen freely.",
+      "id": "unit-step-walk",
+      "lean_fragment": "def chardineWalk (u : ℕ → ℤ) (N : ℕ) : Prop :=\n  ∀ i < N, u (i + 1) = u i + 1 ∨ u (i + 1) = u i - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An earlier time $s<t$ witnesses step $t$ if\n$$\nu_t=u_s+1 \\quad\\text{and}\\quad \\sum_{i=s}^{t-1}(u_i-u_s)=-1.\n$$",
+      "id": "earlier-witness",
+      "lean_fragment": "def chardineWitness (u : ℕ → ℤ) (s t : ℕ) : Prop :=\n  u t = u s + 1 ∧ ∑ i ∈ Finset.Ico s t, (u i - u s) = -1\n\n/-- Each rising step with at least one earlier witness counts once. -/\nnoncomputable def chardineWitnessedUps (u : ℕ → ℤ) (N : ℕ) : ℕ := by\n  classical\n  exact ((Finset.range N).filter fun t =>\n    u (t + 1) = u t + 1 ∧ ∃ s < t, chardineWitness u s t).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $W$ count the up-steps with at least one witness and let $D$ count all down-steps, with step indices $0\\le t<N$. Count a witnessed up-step once, regardless of how many witnesses it has.",
+      "id": "witnessed-rise-count",
+      "lean_fragment": "noncomputable def chardineWitnessedUps (u : ℕ → ℤ) (N : ℕ) : ℕ := by\n  classical\n  exact ((Finset.range N).filter fun t =>\n    u (t + 1) = u t + 1 ∧ ∃ s < t, chardineWitness u s t).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $D$ count all down-steps, with step indices $0\\le t<N$.",
+      "id": "descent-count",
+      "lean_fragment": "def chardineDowns (u : ℕ → ℤ) (N : ℕ) : ℕ :=\n  ((Finset.range N).filter fun t => u (t + 1) = u t - 1).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there is a real constant $c<2$ such that $W\\le cD$ for every such walk.",
+      "id": "uniform-strict-improvement",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ c : ℝ, c < 2 ∧ ∀ (u : ℕ → ℤ) (N : ℕ),\n    chardineWalk u N → (chardineWitnessedUps u N : ℝ) ≤ c * (chardineDowns u N : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-651c40d0f3c823c079ec98967c0420d104a76637",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states that a single real constant below two bounds the number of witnessed up-steps by that constant times the total number of down-steps in every finite unit-step integer walk.",
+      "credit": "Clément Chardine posed Problem Nine point Two and proved the factor of two in Proposition Seven point Two. Trureturing contributors subsequently formalized a bound of three halves for the same witnessed up-step and down-step counts.",
+      "motivation": "Chardine proved a factor of two for arbitrary walks. The dial theorem converts any admissible factor of at least one into bounds on the reach rate and the normalized quadratic growth of Recamán’s sequence. Decreasing the factor improves the bounds supplied by that theorem.",
+      "statement": "Let $u_0,\\ldots,u_N$ be a finite integer walk with unit steps. An earlier time $s<t$ witnesses step $t$ if\n$$\nu_t=u_s+1 \\quad\\text{and}\\quad \\sum_{i=s}^{t-1}(u_i-u_s)=-1.\n$$\nLet $W$ count the up-steps with at least one witness and let $D$ count all down-steps, with step indices $0\\le t<N$. Count a witnessed up-step once, regardless of how many witnesses it has.\n\nProve that there is a real constant $c<2$ such that $W\\le cD$ for every such walk.",
+      "title": "Chardine’s Problem 9.2 on improving the factor-two bound for witnessed up-steps"
+    },
+    "zh": {
+      "contribution": "Lean 目标要求存在一个小于二的实常数，使任意有限整数单位步道中的有见证上升步数至多等于该常数乘以全部下降步数。",
+      "credit": "Clément Chardine 提出论文问题九点二，并在命题七点二证明二倍上界。Trureturing 贡献者后来用 Lean 对同样的有见证上升步和下降步计数证明了三比二上界。",
+      "motivation": "Chardine 已证明任意步道满足二倍上界。论文定理七点一将每个不小于一的可用系数转化为窗口博弈可达速率和 Recamán 数列二次归一化增长率的上界。系数越小，由该定理得到的两个上界也越小。",
+      "statement": "设 $u_0,\\ldots,u_N$ 是一条有限整数步道，每一步的步长均为 $1$。如果较早的时刻 $s<t$ 满足\n$$\nu_t=u_s+1 \\quad\\text{且}\\quad \\sum_{i=s}^{t-1}(u_i-u_s)=-1,\n$$\n就称 $s$ 是第 $t$ 步的见证。对步号 $0\\le t<N$，用 $W$ 计数至少有一个见证的上升步，用 $D$ 计数所有下降步。每个有见证的上升步只计一次，即使它有多个见证。\n\n证明存在一个实常数 $c<2$，使得对每条这样的步道都有 $W\\le cD$。",
+      "title": "Chardine 关于改进有见证上升步二倍上界的问题 9.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-120446-D997-ChardineProblem92WitnessedUpSteps",
+  "review_scope": {
+    "boundary_cases": "The empty walk gives zero for both counts. A witness precedes the rising step, and the step numbered just before N uses the height at time N. The initial step has no earlier witness.",
+    "correspondence": {
+      "conclusion": "There exists one real constant strictly below two such that for every walk and prefix length the witnessed-rise count is at most that constant times the down-step count.",
+      "correspondence": "The Lean target uses a prefix of a natural-indexed integer sequence. The half-open interval implements the witness sum, the filters count step indices, and the outer real existential provides a uniform factor.",
+      "definitions": "A witness starts at a strictly earlier time and one unit below the target height. The sum of heights relative to the source over the half-open window is minus one. The counts select qualifying rising indices and all descending indices.",
+      "hypotheses": "Each of the first N steps of the walk changes an integer height by plus one or minus one. The starting height is arbitrary and each choice of direction is permitted.",
+      "reviewer": "site-review-r905yzd-1hHgNnJfKFtAejOY5mWqeOKG4472yfhEIfs",
+      "scope": "The target is the full Problem Nine point Two from Chardine’s first arXiv version. Problem Nine point One separately asks for the factor of one. The Trureturing factor of three halves provides an admissible value for Problem Nine point Two.",
+      "source_statement": "Problem Nine point Two on page eleven asks for a factor strictly below two in the universal bound of Section Seven for witnessed up-steps in terms of down-steps."
+    },
+    "dependencies": "The frozen Lean target uses Mathlib integer and real arithmetic, half-open finite intervals, and cardinality of finite filters. The source definitions are those of Sections One, Three and Seven.",
+    "domains": "Time and length are natural numbers, heights and areas are integers, the two cardinalities are natural numbers, and the comparison with the uniform factor is over the reals.",
+    "nonvacuity": "All finite sign words are realized by integer walks. Chardine’s four-step word consisting of a descent followed by three rises has one witnessed rise and one descent, so any admissible constant is at least one.",
+    "preparer": "site-publication-651c40d0f3c823c079ec98967c0420d104a76637",
+    "reviewer": "site-review-r905yzd-1hHgNnJfKFtAejOY5mWqeOKG4472yfhEIfs",
+    "source_sha256": "b9e7c47c0566e8e456307783d45e7b4286e03ae326c110f7d6fe7cff9d713da8",
+    "target_digest": "0e5055c596d1eb4a96a3b3a22c755ec584a3f352618e9ccec14d5d6068f33db5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clément Chardine"
+    ],
+    "locator": "arXiv:2612.03291v1, §9, Problem 9.2, printed and PDF p. 11.",
+    "path": "README.md",
+    "prior_credit": "Clément Chardine posed the strict improvement after proving W ≤ 2D in Proposition 7.2. TrureTuring contributors subsequently formalized 2W ≤ 3D, which gives the admissible constant c = 3/2.",
+    "revision": "651c40d0f3c823c079ec98967c0420d104a76637",
+    "sha256": "b9e7c47c0566e8e456307783d45e7b4286e03ae326c110f7d6fe7cff9d713da8"
+  },
+  "source_digest": "b9e7c47c0566e8e456307783d45e7b4286e03ae326c110f7d6fe7cff9d713da8",
+  "sources": {
+    "README.md": {
+      "sha256": "b9e7c47c0566e8e456307783d45e7b4286e03ae326c110f7d6fe7cff9d713da8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The first `N` steps are unit rises or unit descents. -/\ndef chardineWalk (u : ℕ → ℤ) (N : ℕ) : Prop :=\n  ∀ i < N, u (i + 1) = u i + 1 ∨ u (i + 1) = u i - 1\n\n/-- The height and relative-area conditions for a witness at an earlier time `s`. -/\ndef chardineWitness (u : ℕ → ℤ) (s t : ℕ) : Prop :=\n  u t = u s + 1 ∧ ∑ i ∈ Finset.Ico s t, (u i - u s) = -1\n\n/-- Each rising step with at least one earlier witness counts once. -/\nnoncomputable def chardineWitnessedUps (u : ℕ → ℤ) (N : ℕ) : ℕ := by\n  classical\n  exact ((Finset.range N).filter fun t =>\n    u (t + 1) = u t + 1 ∧ ∃ s < t, chardineWitness u s t).card\n\n/-- The number of down-steps among the first `N` steps. -/\ndef chardineDowns (u : ℕ → ℤ) (N : ℕ) : ℕ :=\n  ((Finset.range N).filter fun t => u (t + 1) = u t - 1).card\n\n/-- Chardine's Problem 9.2, arXiv:2612.03291v1, §9, p. 11. -/\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℝ, c < 2 ∧ ∀ (u : ℕ → ℤ) (N : ℕ),\n    chardineWalk u N → (chardineWitnessedUps u N : ℝ) ≤ c * (chardineDowns u N : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "0e5055c596d1eb4a96a3b3a22c755ec584a3f352618e9ccec14d5d6068f33db5"
+  },
+  "target_id": "proposition"
+}
