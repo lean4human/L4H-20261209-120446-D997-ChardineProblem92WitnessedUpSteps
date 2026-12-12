@@ -7,6 +7,7 @@ theorem wishpool_solution : wishpool_target_prop := by
   intro u N hu
   have hCount : chardineWitnessedUps u N =
       D5.S3.Combinatorics.Games.ChardineThreeHalves.W u N := by
+    classical
     unfold chardineWitnessedUps D5.S3.Combinatorics.Games.ChardineThreeHalves.W
     apply congrArg Finset.card
     exact @Finset.filter_congr_decidable ℕ _ _ _ _
