@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For length zero the condition on increments is empty. For positive length the constraint on the final step uses the height at the last time.",
+      "clause": "unit-step-walk",
+      "conclusion": "The walk predicate encodes exactly the unit-step hypothesis used to quantify the counts in Problem Nine point Two.",
+      "definitions": "The height function assigns an integer to every natural time. An individual step goes from its indexed height to the height at the next index.",
+      "dependencies": "Section One point Four defines walks and step indexing. The opening of Section Seven takes arbitrary walks and their first N steps.",
+      "hypotheses": "The prefix permits a rise or descent of one at each step, with any integer initial height and unrestricted choice of signs.",
+      "nonvacuity": "Every finite sign word and starting height determine an allowed prefix. Appending unit rises gives an extension to a walk in the paper’s sense.",
+      "quantifiers": "The walk and its natural prefix length are arbitrary. The unit-increment condition applies at every natural index below the length.",
+      "scope_and_credit": "The admissible domain is that of Chardine’s Problem Nine point Two and includes the arbitrary walks specified when Section Seven drops the play rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source index contributes a zero term. The target height is excluded from the sum, and the first step has no eligible earlier source.",
+      "clause": "earlier-witness",
+      "conclusion": "The height condition and area equal to minus one are joined by conjunction, so both must hold for a source to witness a step.",
+      "definitions": "The target height must be one above the source height. Each term subtracts the fixed source height from one height in the half-open window.",
+      "dependencies": "Definition Three point One supplies the two conditions. The finite interval in Lean includes its lower limit and excludes its upper limit.",
+      "hypotheses": "The definition is used on the unit-step walk. Strict precedence is supplied by the existential in the witnessed-rise filter.",
+      "nonvacuity": "In the descent-then-three-rises word of Section Seven point One, time zero witnesses the fourth step. Its relative heights before that step are zero, minus one and zero.",
+      "quantifiers": "The witness time is a natural index strictly less than the target step index. The sum runs from the witness time through the time just before the target.",
+      "scope_and_credit": "The geometry and arithmetic of the witness come from Chardine’s Definition Three point One. The count uses these conditions on arbitrary walks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty range has cardinality zero. The final eligible step has index one below the length and its endpoint height is included in the walk data.",
+      "clause": "witnessed-rise-count",
+      "conclusion": "The cardinality of the filtered set counts each witnessed up-step once, including when several witnesses certify the same target.",
+      "definitions": "The finite range is filtered by a unit rise from the target time to the next time and by existence of an earlier witness.",
+      "dependencies": "This filter uses the range of prefix indices and the witness predicate. The definition of the count is the opening paragraph of Section Seven.",
+      "hypotheses": "A qualifying time must be both a rise and witnessed. A walk is allowed to have unwitnessed rises because its signs are freely chosen.",
+      "nonvacuity": "Chardine’s descent-then-three-rises example has one witnessed rise. An all-rising prefix has zero witnessed rises because its relative areas are nonnegative.",
+      "quantifiers": "All rising step indices below the length are tested. Each such index qualifies when at least one earlier natural time satisfies the witness conditions.",
+      "scope_and_credit": "Chardine defines a count of witnessed up-steps in the prefix. The formal target takes a cardinality of step indices in line with that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are zero descents in the empty walk or in an all-rising prefix. The last step of a nonempty prefix is tested for descent.",
+      "clause": "descent-count",
+      "conclusion": "The count on the right side of the bound is the total number of down-steps in the same prefix as the witnessed-rise count.",
+      "definitions": "At each eligible index the next integer height is compared with the current height decreased by one. The filter cardinality counts the matches.",
+      "dependencies": "The count uses only integer subtraction by one and cardinality of a finite range filter. Section Seven defines the count for arbitrary walks.",
+      "hypotheses": "The common walk hypothesis gives increments of unit magnitude. Every negative increment therefore contributes exactly one descent.",
+      "nonvacuity": "An all-descending prefix of positive length has one counted descent per step, so the right-side count can be positive.",
+      "quantifiers": "Every natural step index strictly below the length is eligible for the descent count, regardless of whether there is an earlier witness.",
+      "scope_and_credit": "Chardine’s down-step count includes every down-step, with no restriction to the witness windows used for the other count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no descents the product on the right is zero, and with length zero both counts are zero. The strict comparison excludes the paper’s factor of two.",
+      "clause": "uniform-strict-improvement",
+      "conclusion": "The inequality puts the witnessed-rise count on the left and the real constant times the descent count on the right, as asked in Problem Nine point Two.",
+      "definitions": "Both integer-valued cardinalities are natural numbers and are cast to real numbers for comparison with the real constant times the descent count.",
+      "dependencies": "The proposition combines the two prefix counts with the real comparison. The separate fixed Trureturing declaration gives the factor of three halves.",
+      "hypotheses": "The restriction on the constant is strict comparison with two. The implication assumes only the arbitrary finite unit-step walk condition.",
+      "nonvacuity": "The word from Section Seven point One with one descent and one witnessed rise forces any admissible constant to be at least one.",
+      "quantifiers": "The existential real constant is chosen before the universal quantifiers over the height function and prefix length. The walk hypothesis guards each instance.",
+      "scope_and_credit": "The quantifier and direction correspond to Chardine’s Problem Nine point Two on page eleven. The Trureturing result is later proof credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "55a29f72cf8722f3d338ef32c6b53771f8f2480dc06744943f76131476e8947c",
+  "repository": "lean4human/L4H-20261209-120446-D997-ChardineProblem92WitnessedUpSteps",
+  "reviewer_operation": "site-review-r905yzd-1hHgNnJfKFtAejOY5mWqeOKG4472yfhEIfs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed first version of Chardine’s paper defines the walk and step index in Section One point Four, defines both witness conditions in Definition Three point One, takes arbitrary walks and defines the two prefix counts at the start of Section Seven, and asks for a single strict improvement in Problem Nine point Two. The five anchors cover the domain, witness window, each count and the order and direction of the real bound. Every finite prefix extends to a unit-step walk and values after the prefix are irrelevant to both counts. Thus the finite-prefix statement covers the source question in full.",
+  "source_digest": "b9e7c47c0566e8e456307783d45e7b4286e03ae326c110f7d6fe7cff9d713da8",
+  "target_id": "proposition"
+}
